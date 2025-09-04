@@ -1,0 +1,276 @@
+@charset "UTF-8";
+
+* {margin:0;padding:0;}
+
+body {
+	background:#474544 url(main-bg.jpg) no-repeat top center;
+	font:smaller Arial, Helvetica, sans-serif;
+	line-height:2.3em;
+}
+/* ========		layout		============================================================== */
+#wrapper {
+	width:960px;
+	margin:0 auto;
+	padding: 0 0 14px 0;
+	overflow:hidden;
+}
+#header {
+	float:left;
+	width:960px;
+}
+img.logo {
+	position:absolute;
+	top:5px;
+	z-index:99;
+}
+/* ========		navigation   	========================================================== */
+
+.nav-link {
+    position: relative;
+    display: inline-block;
+    transition: transform 0.6s ease-in-out;
+}
+
+.nav-link:hover {
+    transform: rotateY(20deg);
+    background-color: #EA580C;
+    color: white;
+}
+
+.nav-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.8));
+    transform: skewX(-20deg);
+    transform-origin: left;
+    transition: opacity 0.6s ease-in-out;
+    opacity: 0;
+    z-index: -1;
+}
+
+.nav-link:hover::before {
+    opacity: 1;
+}
+
+/* Fixed the incomplete keyframe animation */
+@keyframes pageTurn {
+    0% { transform: rotateY(0deg); }
+    100% { transform: rotateY(180deg); }
+}
+
+/* ========		content		============================================================== */
+#content {
+	float:left;
+	background: transparent url(slideshow-bg.png) repeat-x top left;
+	width:960px;
+	min-height:377px;
+	padding:10px;
+	margin:0 0 20px 50px;
+}
+	
+/* ========		footer		============================================================== */
+#footer {
+	width:880px;
+	padding:0 0 0 50px;
+	color:#ffffff;
+	font-size:100%;
+	text-align:center;
+}
+#footer img {
+	margin:10px 0 4px;	
+}
+/* ================================================================== */
+
+#fb{
+	float:right;
+}
+
+#gallerycontainer{
+	position:relative;
+	height:auto;
+	background: url("oldbus.jpg") repeat scroll 0 0 #F5F5F5;
+    color: #000;
+    font: 12px/1.5em Arial,Helvetica,sans-serif,"Arial Narrow";
+}
+#gallerycontainer2{
+	position:relative;
+	height:500px;
+	background: url("bkg-pat.png") repeat scroll 0 0 #F5F5F5;
+    color: #000;
+    font: 12px/1.5em Arial,Helvetica,sans-serif,"Arial Narrow";
+}
+.clearfix{
+	clear:both;
+}
+
+/* ========  signup/login	============================================================== */
+.login{
+	overflow:hidden;
+	background:#ECBD2F;
+	padding:8px;
+}
+.login table{
+	float:right;
+}
+.form{
+	overflow:hidden;
+	padding:10px;
+}
+.form table{
+	margin-top:18px;
+	float:left;
+}
+#email, #pw, #cpw{
+	width:317px;
+	padding:8px;
+}
+#fname, #lname{
+	width:148px;
+	padding:8px;
+}
+#submit{
+	width:140px;
+	padding:10px;
+}
+#submit:hover{
+	background:#ECBD2F;
+	border-radius:5px;
+}
+h1{
+	font:Tahoma, Geneva, sans-serif;
+	font-size:15px;
+}
+h2{
+	font:Tahoma, Geneva, sans-serif;
+	font-size:11px;
+	color:#F00;
+	padding:0px;
+	margin-top:0px;
+	margin-bottom:0px;
+}
+h3{
+	font:"Courier New", Courier, monospace;
+	font-size:14px;
+	color:#666;
+	padding:3px;
+	margin:0px;
+}
+#login_email, #login_password{
+	width:150px;
+	padding:5px;
+	font:Tahoma, Geneva, sans-serif;
+	font-size:11px;
+}
+
+/* ========  date&time	============================================================== */
+#right{
+	float:right;
+}
+
+/* ========  Welcome to Dimple Star	============================================================== */
+.text-3xl {
+    animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+/* ========  Calendar	============================================================== */
+        .calendar {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            background-color: #f4f4f5;
+            color: #374151;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            width: 15rem;
+            z-index: 1000;
+        }
+        
+        .calendar .months {
+            background-color: #EA580C;
+            border: 1px solid #c2410c;
+            border-radius: 0.5rem;
+            color: #fff;
+            padding: 0.5rem;
+            text-align: center;
+        }
+        
+        .calendar .prev-month,
+        .calendar .next-month {
+            padding: 0;
+        }
+        
+        .calendar .prev-month {
+            float: left;
+        }
+        
+        .calendar .next-month {
+            float: right;
+        }
+        
+        .calendar .current-month {
+            margin: 0 auto;
+        }
+        
+        .calendar .months .prev-month,
+        .calendar .months .next-month {
+            color: #fff;
+            text-decoration: none;
+            padding: 0 0.5rem;
+            border-radius: 0.25rem;
+            cursor: pointer;
+        }
+        
+        .calendar .months .prev-month:hover,
+        .calendar .months .next-month:hover {
+            background-color: #fed7aa;
+            color: #c2410c;
+        }
+        
+        .calendar table {
+            border-collapse: collapse;
+            padding: 0;
+            font-size: 0.8rem;
+            width: 100%;
+        }
+        
+        .calendar th {
+            text-align: center;
+            color: #374151;
+        }
+        
+        .calendar td {
+            text-align: right;
+            padding: 2px;
+            width: 14.3%;
+        }
+        
+        .calendar td span {
+            display: block;
+            color: #1e40af;
+            background-color: #f9fafb;
+            border: 1px solid #d1d5db;
+            text-decoration: none;
+            padding: 0.25rem;
+            cursor: pointer;
+        }
+        
+        .calendar td span:hover {
+            color: #c2410c;
+            background-color: #fef3c7;
+            border: 1px solid #f97316;
+        }
+        
+        .calendar td.today span {
+            background-color: #fef3c7;
+            border: 1px solid #f97316;
+            color: #1f2937;
+        }
+
